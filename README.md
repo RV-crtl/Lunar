@@ -30,3 +30,18 @@ The first exercise is deliberately independent of any proposed custom aircraft. 
 | Conventional reference model inspection | Not started |
 
 No custom airframe design, flight dynamics, propulsion integration, or physical aircraft development is represented by this repository at present. Record only original work or authorised material; check the licence of third-party examples before redistributing them.
+
+## R02 — Python API orientation
+
+The user's installation transcript confirms that the Windows 64-bit Python 3.13.17 virtual environment successfully imported OpenVSP 3.57.1 and returned 3.0 from the API math check. The native geometry and file round-trip check remains pending on the local computer.
+
+Run the independent [API smoke test](tools/openvsp_api_check.py) from the repository root in PowerShell:
+
+```powershell
+$python = "$HOME\openvsp-env\Scripts\python.exe"
+& $python .\tools\openvsp_api_check.py --output .\openvsp_api_check.vsp3
+```
+
+It creates one stock POD primitive, writes a VSP3 file, clears the in-process model and reads it back, verifying the name and geometry type. Existing VSP3 files are not overwritten. If repeating the test, select a new output filename. Open the generated file in the desktop application to visually confirm the round-trip.
+
+This checks the API and file compatibility, not aircraft geometry, aerodynamics, flight performance or manufacturing feasibility. The script has passed Python syntax validation; its actual OpenVSP execution has not yet been verified.
