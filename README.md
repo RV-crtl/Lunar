@@ -29,7 +29,8 @@ The first exercise is deliberately independent of any proposed custom aircraft. 
 | OpenVSP orientation | Basic interface confirmed; reference-model exercise pending |
 | Python API installation and round-trip | Complete (Windows, 2026-12-29) |
 | NASA X-59 static reference import | User confirmed successful (Windows) |
-| Independent civilian simulator reference | [R04 — awaiting local launch](docs/R04_Civilian_Simulator.md) |
+| Independent civilian simulator reference | Deferred; user elected to develop an independent native model |
+| CIV-01 native conventional geometry | Generated and save/reopen validated with OpenVSP 3.57.1 |
 
 No custom airframe design, flight dynamics, propulsion integration, or physical aircraft development is represented by this repository at present. Record only original work or authorised material; check the licence of third-party examples before redistributing them.
 
@@ -48,6 +49,10 @@ It creates one stock POD primitive, writes a VSP3 file, clears the in-process mo
 
 This checks the API and file compatibility, not aircraft geometry, aerodynamics, flight performance or manufacturing feasibility. The script passed Python syntax validation and the supplied local test transcript demonstrates successful execution. This verifies the software workflow on the tested installation only.
 
-## Current milestone — R04 civilian simulator reference
+## Historical milestone — R04 civilian simulator reference
 
 The NASA X-59 educational mesh opens successfully in OpenVSP. It remains a display-only reference. The next milestone is loading an independent, existing civilian aircraft model in FlightGear without changing its flight dynamics. See [R04 instructions](docs/R04_Civilian_Simulator.md).
+
+## Current milestone — CIV-01 independent conventional geometry
+
+The project now has an original low-speed, fixed-airframe civilian educational geometry baseline, independent of the NASA X-59 static reference and the fictional aircraft. The [generator](tools/build_lunar_civ01.py) was executed using the actual OpenVSP 3.57.1 API on Linux and verified by a native VSP3 save/reopen check. Four editable components (one Fuselage and three Wing geometries) were retained. A native VSP3 file and presentation preview were delivered privately; no propulsion, flight-control, deployment, performance or airworthiness modelling has been performed.
